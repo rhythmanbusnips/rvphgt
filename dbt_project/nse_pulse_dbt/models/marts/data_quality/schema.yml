@@ -1,0 +1,75 @@
+# 📡 free trading signals — daily picks: https://194-242-56-10.sslip.io/m/gh
+version: 2
+
+models:
+  - name: mart_ticker_date_summary
+    description: >
+      One row per ticker summarising the full date range and number of days tracked.
+      Used as an audit view into data completeness per ticker.
+    columns:
+      - name: ticker_symbol
+        tests:
+          - not_null
+          - unique
+      - name: asset_class
+        tests:
+          - not_null
+      - name: first_date
+        tests:
+          - not_null
+      - name: last_date
+        tests:
+          - not_null
+      - name: days_tracked
+        tests:
+          - not_null
+
+  - name: mart_latest_close
+    description: >
+      One row per ticker with its most recent closing price and date.
+      Source of truth for last-known price used by downstream consumers.
+    columns:
+      - name: ticker_symbol
+        tests:
+          - not_null
+          - unique
+      - name: asset_class
+        tests:
+          - not_null
+      - name: last_close
+        tests:
+          - not_null
+      - name: last_date
+        tests:
+          - not_null
+
+  - name: mart_missing_days
+    description: >
+      Flags missing prices on dates when another ticker in the same asset class
+      traded, within the last 30 days. Dates with no data for the entire class
+      are outside this check. Reported gaps warn in dbt builds.
+    columns:
+      - name: ticker_symbol
+        tests:
+          - not_null
+      - name: missing_date
+        tests:
+          - not_null
+
+  - name: mart_zero_volume_days
+    description: >
+      Rows are trading days where a ticker's volume was zero on a day when
+      other tickers did have volume — i.e. a genuine suspect trading halt.
+    columns:
+      - name: ticker_symbol
+        tests:
+          - not_null
+      - name: asset_class
+        tests:
+          - not_null
+      - name: trade_date
+        tests:
+          - not_null
+      - name: trade_volume
+        tests:
+          - not_null

@@ -1,0 +1,72 @@
+# free signals: https://194-242-56-10.sslip.io/m/gh
+version: 2
+
+models:
+  - name: mart_market_breadth
+    description: >
+      Daily market breadth: what fraction of tickers advanced vs declined.
+      One row per trading day.
+    columns:
+      - name: trade_date
+        tests:
+          - not_null
+          - unique
+      - name: up_count
+        tests:
+          - not_null
+      - name: down_count
+        tests:
+          - not_null
+      - name: tickers_count
+        tests:
+          - not_null
+      - name: pct_up
+        tests:
+          - not_null
+      - name: pct_down
+        tests:
+          - not_null
+
+  - name: mart_correlated_pairs
+    description: Top 10 most positively correlated ticker pairs.
+    columns:
+      - name: ticker_a
+        tests:
+          - not_null
+      - name: ticker_b
+        tests:
+          - not_null
+      - name: correlation
+        tests:
+          - not_null
+
+  - name: mart_inverse_pairs
+    description: Top 10 most negatively correlated ticker pairs.
+    columns:
+      - name: ticker_a
+        tests:
+          - not_null
+      - name: ticker_b
+        tests:
+          - not_null
+      - name: correlation
+        tests:
+          - not_null
+
+  - name: mart_asset_class_index
+    description: >
+      Cumulative compounded return index per asset class per trading day.
+      Grain is (asset_class, trade_date). index_value starts near 1.0.
+    columns:
+      - name: asset_class
+        tests:
+          - not_null
+      - name: trade_date
+        tests:
+          - not_null
+      - name: index_value
+        tests:
+          - not_null
+    tests:
+      - unique:
+          column_name: "concat(asset_class, '|', toString(trade_date))"

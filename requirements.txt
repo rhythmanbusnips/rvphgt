@@ -1,0 +1,13 @@
+# free signals: https://194-242-56-10.sslip.io/m/gh
+polars
+yfinance
+minio
+clickhouse-connect
+python-dotenv
+tqdm
+loguru
+atproto
+vaderSentiment
+psutil
+rich
+pyarrow
